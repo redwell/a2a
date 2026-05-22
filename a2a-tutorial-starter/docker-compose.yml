@@ -1,0 +1,29 @@
+services:
+  web-ui:
+    build: ./web_ui
+    ports:
+      - "8501:8501"
+    environment:
+      LOCAL_AGENT_URL: http://local-agent:8001
+      REMOTE_AGENT_URL: http://remote-agent:8002
+    depends_on:
+      - local-agent
+      - remote-agent
+
+  local-agent:
+    build: ./agent_local
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+    environment:
+      REMOTE_AGENT_URL: http://remote-agent:8002
+    depends_on:
+      - remote-agent
+
+  remote-agent:
+    build: ./agent_remote
+    ports:
+      - "8002:8002"
+    env_file:
+      - .env
